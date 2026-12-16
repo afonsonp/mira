@@ -338,7 +338,7 @@ function disparar() {
   anima($('arma'), 'recuo'); anima($('clarao'), 'on'); som('tiro');
   const a = alvoNaMira();
   if (a) {
-    const d = a.cabeca ? 18 + Math.floor(Math.random() * 7) : 6 + Math.floor(Math.random() * 5);
+    const d = a.cabeca ? 14 + Math.floor(Math.random() * 5) : 5 + Math.floor(Math.random() * 4);
     numero(String(d), a.cabeca ? 'cab' : '');
     if (S.modo === 'duelo') enviar({ t: 'tiro', d });
     else { S.ele = Math.max(0, S.ele - d); desenhar(); if (S.ele <= 0) { S.ativo = false; fim(true); } }
