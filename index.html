@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mira</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#ff5a1f;--ink:#f4f1ea;--bg:#0e0f0d;--hit:#e01b2b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 "Chakra Petch",system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.ecra{position:fixed;inset:0;display:none}
+.ecra.on{display:block}
+
+/* Entrada */
+#entrada{background:radial-gradient(120% 80% at 50% 0%,#2a2c27 0%,var(--bg) 60%);padding:calc(env(safe-area-inset-top) + 28px) 22px 28px;overflow:auto}
+#entrada h1{font-size:56px;line-height:1;margin:18px 0 6px;letter-spacing:.02em}
+#entrada h1 b{color:var(--acc)}
+#entrada p{margin:0 0 22px;opacity:.75;max-width:30em}
+.cx{background:#1b1c19;border:1px solid #2e302b;border-radius:16px;padding:16px;margin:0 0 14px;max-width:460px}
+.cx label{display:block;font-size:13px;opacity:.7;margin:0 0 6px}
+input{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:10px;border:1px solid #3a3c36;background:#0e0f0d;color:var(--ink);letter-spacing:.12em;text-transform:uppercase}
+input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.bt{display:block;width:100%;padding:14px;border-radius:12px;background:var(--acc);color:#111;font-weight:700;font-size:18px;margin-top:10px;min-height:52px}
+.bt.sec{background:#2a2c27;color:var(--ink)}
+.bt:disabled{opacity:.45}
+#estado{min-height:1.4em;font-size:15px;color:var(--acc);margin:6px 0 14px}
+.codigo{font-size:44px;font-weight:700;letter-spacing:.2em;color:var(--acc);text-align:center;margin:6px 0}
+
+/* Jogo */
+#jogo{background:#000}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#mira{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);pointer-events:none;transition:transform .08s}
+#mira.alvo{transform:translate(-50%,-50%) scale(.82)}
+#mira.alvo circle,#mira.alvo line{stroke:var(--hit)}
+#arma{position:absolute;left:50%;bottom:-6px;width:min(46vw,230px);transform:translateX(-30%);pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+#arma.recuo{animation:recuo .12s ease-out}
+@keyframes recuo{0%{transform:translateX(-30%) translateY(0) rotate(0)}40%{transform:translateX(-30%) translateY(18px) rotate(-5deg)}100%{transform:translateX(-30%) translateY(0) rotate(0)}}
+#clarao{position:absolute;left:50%;bottom:calc(min(46vw,230px)*1.02);width:90px;height:90px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff6c9 0%,#ffb238 30%,rgba(255,90,31,0) 70%);opacity:0;pointer-events:none}
+#clarao.on{animation:clarao .09s linear}
+@keyframes clarao{0%{opacity:1}100%{opacity:0}}
+#topo{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}
+.vida .nome{font-size:13px;opacity:.85;display:flex;justify-content:space-between}
+.barra{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}
+.barra i{display:block;height:100%;width:100%;background:#4cd964;transition:width .25s}
+.vida.ele .barra i{background:var(--acc)}
+#baixo{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom) + 18px);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#baixo>*{pointer-events:auto}
+#disparar{width:92px;height:92px;border-radius:50%;background:rgba(255,90,31,.85);border:3px solid rgba(255,255,255,.8);font-weight:700;font-size:15px;color:#111}
+#disparar:active{transform:scale(.94)}
+.lado{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+#recarregar{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.6);font-size:12px}
+#balas{font-size:30px;font-weight:700;text-shadow:0 2px 8px #000}
+#balas small{font-size:15px;opacity:.7}
+#sair{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 58px);background:rgba(0,0,0,.45);border-radius:10px;padding:8px 12px;font-size:13px}
+#dor{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(224,27,43,0) 35%,rgba(224,27,43,.85) 100%)}
+#dor.on{animation:dor .45s ease-out}
+@keyframes dor{0%{opacity:1}100%{opacity:0}}
+.dano{position:absolute;left:50%;top:44%;font-size:30px;font-weight:700;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;animation:sobe .8s ease-out forwards}
+.dano.cab{color:#ffd23f;font-size:38px}
+.dano.levei{color:var(--hit);top:54%}
+@keyframes sobe{0%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
+#aviso{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:84px;font-weight:700;color:#fff;text-shadow:0 4px 18px #000;pointer-events:none;text-align:center;white-space:nowrap}
+#aviso small{display:block;font-size:20px;font-weight:500}
+#fim{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,10,9,.82);text-align:center;padding:24px}
+#fim.on{display:flex}
+#fim h2{font-size:52px;margin:0 0 4px}
+#fim .bt{max-width:300px}
+#carrega{position:absolute;left:50%;top:62%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 14px;border-radius:10px;font-size:14px;pointer-events:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#arma.recuo,#dor.on,.dano{animation-duration:.01s}}
+</style>
+</head>
+<body>
+
+<section id="entrada" class="ecra on">
+  <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#ff5a1f" stroke-width="4"/><circle cx="32" cy="32" r="4" fill="#ff5a1f"/><g stroke="#ff5a1f" stroke-width="4" stroke-linecap="round"><line x1="32" y1="2" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="62"/><line x1="2" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="62" y2="32"/></g></svg>
+  <h1>Mi<b>ra</b></h1>
+  <p>Tiros pela casa, com a câmara do telemóvel. Aponta a mira à outra pessoa e dispara. Ganha quem ficar com vida.</p>
+
+  <div class="cx">
+    <label for="nome">O teu nome</label>
+    <input id="nome" maxlength="12" autocomplete="off" placeholder="AFONSO">
+  </div>
+
+  <div class="cx">
+    <button class="bt" id="criar">Criar sala</button>
+    <div id="salaCriada" hidden>
+      <label style="margin-top:12px">Diz este código à outra pessoa</label>
+      <div class="codigo" id="codigoVer">----</div>
+    </div>
+  </div>
+
+  <div class="cx">
+    <label for="codigo">Ou entra na sala de outra pessoa</label>
+    <input id="codigo" maxlength="4" inputmode="text" autocomplete="off" placeholder="CÓDIGO">
+    <button class="bt sec" id="entrar">Entrar</button>
+  </div>
+
+  <div class="cx">
+    <button class="bt sec" id="treino">Treino sozinho</button>
+  </div>
+  <div id="estado" role="status"></div>
+</section>
+
+<section id="jogo" class="ecra">
+  <video id="video" playsinline muted autoplay></video>
+  <div id="dor"></div>
+  <svg id="mira" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="32" cy="32" r="2.5" fill="#fff"/><g stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="16"/><line x1="32" y1="48" x2="32" y2="60"/><line x1="4" y1="32" x2="16" y2="32"/><line x1="48" y1="32" x2="60" y2="32"/></g></svg>
+  <div id="clarao"></div>
+  <svg id="arma" viewBox="0 0 200 260" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#1d1f21"/><stop offset=".45" stop-color="#4b4f53"/><stop offset=".55" stop-color="#3a3d40"/><stop offset="1" stop-color="#17181a"/></linearGradient>
+      <linearGradient id="g3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a2c2e"/><stop offset="1" stop-color="#151617"/></linearGradient>
+      <radialGradient id="lv" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#5a5e62"/><stop offset="1" stop-color="#26282a"/></radialGradient>
+    </defs>
+    <path d="M74 6 L126 6 L138 128 L62 128 Z" fill="url(#g1)"/>
+    <g stroke="#101112" stroke-width="2.2" opacity=".85"><line x1="67" y1="96" x2="133" y2="96"/><line x1="66" y1="104" x2="134" y2="104"/><line x1="65" y1="112" x2="135" y2="112"/><line x1="64" y1="120" x2="136" y2="120"/></g>
+    <path d="M70 0 H92 V16 H70 Z M108 0 H130 V16 H108 Z" fill="#0d0e0f"/>
+    <circle cx="100" cy="11" r="4" fill="#ff5a1f"/>
+    <circle cx="80" cy="10" r="2" fill="#e8e6e0"/><circle cx="120" cy="10" r="2" fill="#e8e6e0"/>
+    <path d="M60 126 H140 L134 168 H66 Z" fill="url(#g3)"/>
+    <path d="M30 262 C24 214 40 178 70 160 L92 156 L96 262 Z" fill="url(#lv)"/>
+    <path d="M170 262 C176 214 160 178 130 160 L108 156 L104 262 Z" fill="url(#lv)"/>
+    <path d="M66 166 C60 150 62 128 70 112 C76 120 78 140 78 160 Z" fill="#45494d"/>
+    <path d="M134 166 C140 150 138 128 130 112 C124 120 122 140 122 160 Z" fill="#3d4044"/>
+    <g stroke="#1a1b1c" stroke-width="1.5" fill="none" opacity=".7"><path d="M46 200 C60 192 76 190 92 194"/><path d="M42 222 C58 214 76 212 94 216"/><path d="M154 200 C140 192 124 190 108 194"/><path d="M158 222 C142 214 124 212 106 216"/></g>
+  </svg>
+  <div id="topo">
+    <div class="vida eu"><div class="nome"><span id="euNome">Tu</span><span id="euHp">100</span></div><div class="barra"><i id="euBar"></i></div></div>
+    <div class="vida ele"><div class="nome"><span id="eleNome">Adversário</span><span id="eleHp">100</span></div><div class="barra"><i id="eleBar"></i></div></div>
+  </div>
+  <button id="sair">Sair</button>
+  <div id="baixo">
+    <div class="lado"><div id="balas">12<small> / 12</small></div><button id="recarregar">Recarregar</button></div>
+    <button id="disparar">FOGO</button>
+  </div>
+  <div id="aviso"></div>
+  <div id="carrega" hidden>A preparar a deteção…</div>
+  <div id="fim"><h2 id="fimTit">Ganhaste</h2><p id="fimTxt"></p><button class="bt" id="denovo">Jogar outra vez</button><button class="bt sec" id="fimSair">Sair</button></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const PREFIXO = 'mira-jogo-ar-';
+const CARREGADOR = 12, VIDA = 100;
+
+const S = { modo: null, eu: VIDA, ele: VIDA, balas: CARREGADOR, aRecarregar: false, ativo: false, pessoas: [], nome: '', nomeEle: 'Adversário' };
+let modelo = null, peer = null, con = null, stream = null, aDetetar = false;
+
+const estado = t => { $('estado').textContent = t; };
+const nomeLimpo = () => ($('nome').value.trim() || 'Jogador').slice(0, 12).toUpperCase();
+try { $('nome').value = localStorage.getItem('mira-nome') || ''; } catch (e) {}
+
+/* Som, feito na hora com Web Audio */
+let ac = null;
+function som(tipo) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime;
+    const n = ac.createBufferSource(), len = ac.sampleRate * (tipo === 'tiro' ? .18 : .1);
+    const b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, tipo === 'tiro' ? 3 : 1.5);
+    n.buffer = b;
+    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = tipo === 'tiro' ? 2200 : tipo === 'clique' ? 4000 : 700;
+    const g = ac.createGain(); g.gain.setValueAtTime(tipo === 'tiro' ? .9 : .4, t);
+    n.connect(f); f.connect(g); g.connect(ac.destination); n.start(t);
+  } catch (e) {}
+}
+
+/* Câmara e deteção */
+async function abrirCamara() {
+  stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  const v = $('video'); v.srcObject = stream; await v.play();
+}
+async function carregarModelo() {
+  if (modelo) return;
+  $('carrega').hidden = false;
+  modelo = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
+  $('carrega').hidden = true;
+}
+async function detetar() {
+  if (aDetetar) return; aDetetar = true;
+  const v = $('video');
+  while (S.modo) {
+    if (modelo && v.readyState >= 2) {
+      try {
+        const r = await modelo.detect(v, 6, .45);
+        S.pessoas = r.filter(o => o.class === 'person').map(o => o.bbox);
+      } catch (e) {}
+      marcarMira();
+    }
+    await new Promise(r => setTimeout(r, 60));
+  }
+  aDetetar = false;
+}
+/* Onde cai o centro do ecrã na imagem da câmara (o vídeo enche o ecrã e corta as sobras) */
+function centroNaImagem() {
+  const v = $('video'), W = innerWidth, H = innerHeight, vw = v.videoWidth, vh = v.videoHeight;
+  const s = Math.max(W / vw, H / vh);
+  return { x: (W / 2 - (W - vw * s) / 2) / s, y: (H / 2 - (H - vh * s) / 2) / s };
+}
+function alvoNaMira() {
+  if (!$('video').videoWidth) return null;
+  const c = centroNaImagem();
+  for (const [x, y, w, h] of S.pessoas) {
+    const folga = w * .08;
+    if (c.x > x - folga && c.x < x + w + folga && c.y > y && c.y < y + h) return { cabeca: c.y < y + h * .2 };
+  }
+  return null;
+}
+function marcarMira() { $('mira').classList.toggle('alvo', !!alvoNaMira()); }
+
+/* Ligação entre os dois telemóveis */
+function enviar(m) { if (con && con.open) con.send(m); }
+function ligarEventos(c) {
+  con = c;
+  c.on('open', () => { enviar({ t: 'ola', nome: S.nome }); });
+  c.on('data', m => receber(m));
+  c.on('close', () => { if (S.modo === 'duelo') { S.ativo = false; aviso('Ligação perdida', 'A outra pessoa saiu'); } });
+}
+function receber(m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'ola') {
+    S.nomeEle = String(m.nome || 'Adversário').slice(0, 12);
+    $('eleNome').textContent = S.nomeEle;
+    if (S.modo !== 'duelo') comecar('duelo');
+  } else if (m.t === 'tiro') {
+    if (!S.ativo) return;
+    const d = Math.max(0, Math.min(60, m.d | 0));
+    S.eu = Math.max(0, S.eu - d);
+    levei(d);
+    enviar({ t: 'vida', v: S.eu });
+    if (S.eu <= 0) { S.ativo = false; enviar({ t: 'morri' }); fim(false); }
+  } else if (m.t === 'vida') {
+    S.ele = Math.max(0, Math.min(VIDA, m.v | 0)); desenhar();
+  } else if (m.t === 'morri') {
+    S.ativo = false; S.ele = 0; desenhar(); fim(true);
+  } else if (m.t === 'denovo') {
+    reiniciar(false);
+  }
+}
+function codigoNovo() {
+  const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return Array.from({ length: 4 }, () => L[Math.floor(Math.random() * L.length)]).join('');
+}
+async function prepararJogo() {
+  S.nome = nomeLimpo();
+  try { localStorage.setItem('mira-nome', S.nome); } catch (e) {}
+  $('euNome').textContent = S.nome;
+  estado('A abrir a câmara…');
+  await abrirCamara();
+}
+
+$('criar').onclick = async () => {
+  try {
+    await prepararJogo();
+    const cod = codigoNovo();
+    estado('A criar a sala…');
+    peer = new Peer(PREFIXO + cod);
+    peer.on('open', () => { $('salaCriada').hidden = false; $('codigoVer').textContent = cod; estado('À espera da outra pessoa…'); carregarModelo().catch(() => {}); });
+    peer.on('connection', c => { if (con) { c.close(); return; } ligarEventos(c); });
+    peer.on('error', e => estado('Erro na ligação: ' + (e.type || e.message)));
+  } catch (e) { estado(erroCamara(e)); }
+};
+$('entrar').onclick = async () => {
+  const cod = $('codigo').value.trim().toUpperCase();
+  if (cod.length !== 4) { estado('O código tem 4 letras.'); return; }
+  try {
+    await prepararJogo();
+    estado('A ligar à sala ' + cod + '…');
+    peer = new Peer();
+    peer.on('open', () => { ligarEventos(peer.connect(PREFIXO + cod, { reliable: true })); });
+    peer.on('error', e => estado(e.type === 'peer-unavailable' ? 'Não há nenhuma sala com esse código.' : 'Erro na ligação: ' + (e.type || e.message)));
+  } catch (e) { estado(erroCamara(e)); }
+};
+$('treino').onclick = async () => {
+  try { await prepararJogo(); S.nomeEle = 'Treino'; $('eleNome').textContent = 'Alvo de treino'; comecar('treino'); }
+  catch (e) { estado(erroCamara(e)); }
+};
+function erroCamara(e) {
+  if (e && e.name === 'NotAllowedError') return 'Sem acesso à câmara. Autoriza a câmara nas definições do browser.';
+  if (!window.isSecureContext) return 'A câmara só funciona num endereço https.';
+  return 'Não consegui abrir a câmara: ' + (e && e.message || e);
+}
+
+/* Jogo */
+async function comecar(modo) {
+  S.modo = modo;
+  $('entrada').classList.remove('on'); $('jogo').classList.add('on');
+  reiniciarValores(); desenhar();
+  try { await carregarModelo(); } catch (e) { aviso('Erro', 'Não consegui carregar a deteção'); return; }
+  detetar();
+  await contagem();
+  S.ativo = true;
+}
+function reiniciarValores() {
+  S.eu = VIDA; S.ele = VIDA; S.balas = CARREGADOR; S.aRecarregar = false;
+  $('fim').classList.remove('on');
+}
+async function reiniciar(avisarOutro) {
+  if (avisarOutro) enviar({ t: 'denovo' });
+  reiniciarValores(); desenhar(); await contagem(); S.ativo = true;
+}
+async function contagem() {
+  for (const n of ['3', '2', '1']) { aviso(n); som('clique'); await new Promise(r => setTimeout(r, 800)); }
+  aviso('Já!'); setTimeout(() => aviso(''), 600);
+}
+function aviso(t, sub) { $('aviso').innerHTML = ''; $('aviso').append(t); if (sub) { const s = document.createElement('small'); s.textContent = sub; $('aviso').append(s); } }
+function desenhar() {
+  $('euHp').textContent = S.eu; $('euBar').style.width = S.eu + '%';
+  $('eleHp').textContent = S.ele; $('eleBar').style.width = S.ele + '%';
+  $('balas').innerHTML = ''; $('balas').append(String(S.balas)); const sm = document.createElement('small'); sm.textContent = ' / ' + CARREGADOR; $('balas').append(sm);
+}
+function numero(txt, cls) {
+  const d = document.createElement('div'); d.className = 'dano ' + (cls || ''); d.textContent = txt;
+  $('jogo').append(d); setTimeout(() => d.remove(), 850);
+}
+function anima(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function levei(d) {
+  anima($('dor'), 'on'); numero('-' + d, 'levei'); som('dor');
+  if (navigator.vibrate) navigator.vibrate(120);
+  desenhar();
+}
+function disparar() {
+  if (!S.ativo || S.aRecarregar) return;
+  if (S.balas <= 0) { som('clique'); aviso('', 'Sem balas: recarrega'); setTimeout(() => aviso(''), 700); return; }
+  S.balas--; desenhar();
+  anima($('arma'), 'recuo'); anima($('clarao'), 'on'); som('tiro');
+  const a = alvoNaMira();
+  if (a) {
+    const d = a.cabeca ? 45 + Math.floor(Math.random() * 10) : 12 + Math.floor(Math.random() * 12);
+    numero(String(d), a.cabeca ? 'cab' : '');
+    if (S.modo === 'duelo') enviar({ t: 'tiro', d });
+    else { S.ele = Math.max(0, S.ele - d); desenhar(); if (S.ele <= 0) { S.ativo = false; fim(true); } }
+  }
+  if (S.balas === 0) setTimeout(recarregar, 250);
+}
+function recarregar() {
+  if (S.aRecarregar || S.balas === CARREGADOR || !S.modo) return;
+  S.aRecarregar = true; som('clique');
+  $('balas').textContent = '…';
+  setTimeout(() => { S.balas = CARREGADOR; S.aRecarregar = false; som('clique'); desenhar(); }, 1600);
+}
+function fim(ganhei) {
+  $('fimTit').textContent = ganhei ? 'Ganhaste!' : 'Perdeste';
+  $('fimTxt').textContent = ganhei ? 'Acabaste com ' + S.nomeEle + '.' : S.nomeEle + ' acertou-te primeiro.';
+  $('fim').classList.add('on');
+}
+function sair() {
+  S.modo = null; S.ativo = false;
+  try { con && con.close(); } catch (e) {} con = null;
+  try { peer && peer.destroy(); } catch (e) {} peer = null;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  $('jogo').classList.remove('on'); $('entrada').classList.add('on');
+  $('salaCriada').hidden = true; estado(''); aviso('');
+}
+
+$('disparar').addEventListener('pointerdown', e => { e.preventDefault(); disparar(); });
+$('recarregar').onclick = recarregar;
+$('denovo').onclick = () => { if (S.modo === 'treino') reiniciar(false); else reiniciar(true); };
+$('sair').onclick = sair; $('fimSair').onclick = sair;
+document.addEventListener('gesturestart', e => e.preventDefault());
+}
+</script>
+</body>
+</html>
