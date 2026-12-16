@@ -152,7 +152,7 @@ const PREFIXO = 'mira-jogo-ar-';
 const CARREGADOR = 12, VIDA = 100;
 
 const S = { modo: null, eu: VIDA, ele: VIDA, balas: CARREGADOR, aRecarregar: false, ativo: false, pessoas: [], nome: '', nomeEle: 'Adversário' };
-let modelo = null, peer = null, con = null, stream = null, aDetetar = false;
+let ultimoTiro = 0, modelo = null, peer = null, con = null, stream = null, aDetetar = false;
 
 const estado = t => { $('estado').textContent = t; };
 const nomeLimpo = () => ($('nome').value.trim() || 'Jogador').slice(0, 12).toUpperCase();
@@ -211,7 +211,7 @@ function alvoNaMira() {
   const c = centroNaImagem();
   for (const [x, y, w, h] of S.pessoas) {
     const folga = w * .08;
-    if (c.x > x - folga && c.x < x + w + folga && c.y > y && c.y < y + h) return { cabeca: c.y < y + h * .2 };
+    if (c.x > x - folga && c.x < x + w + folga && c.y > y && c.y < y + h) return { cabeca: c.y < y + h * .12 };
   }
   return null;
 }
@@ -330,12 +330,15 @@ function levei(d) {
 }
 function disparar() {
   if (!S.ativo || S.aRecarregar) return;
+  const agora = performance.now();
+  if (agora - ultimoTiro < 280) return;
+  ultimoTiro = agora;
   if (S.balas <= 0) { som('clique'); aviso('', 'Sem balas: recarrega'); setTimeout(() => aviso(''), 700); return; }
   S.balas--; desenhar();
   anima($('arma'), 'recuo'); anima($('clarao'), 'on'); som('tiro');
   const a = alvoNaMira();
   if (a) {
-    const d = a.cabeca ? 45 + Math.floor(Math.random() * 10) : 12 + Math.floor(Math.random() * 12);
+    const d = a.cabeca ? 18 + Math.floor(Math.random() * 7) : 6 + Math.floor(Math.random() * 5);
     numero(String(d), a.cabeca ? 'cab' : '');
     if (S.modo === 'duelo') enviar({ t: 'tiro', d });
     else { S.ele = Math.max(0, S.ele - d); desenhar(); if (S.ele <= 0) { S.ativo = false; fim(true); } }
