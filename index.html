@@ -12,23 +12,27 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 "Chakra Petch",system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
+[hidden]{display:none!important}
 .ecra{position:fixed;inset:0;display:none}
 .ecra.on{display:block}
 
 /* Entrada */
-#entrada{background:radial-gradient(120% 80% at 50% 0%,#2a2c27 0%,var(--bg) 60%);padding:calc(env(safe-area-inset-top) + 28px) 22px 28px;overflow:auto}
-#entrada h1{font-size:56px;line-height:1;margin:18px 0 6px;letter-spacing:.02em}
+#entrada{background:radial-gradient(120% 80% at 50% 0%,#2a2c27 0%,var(--bg) 60%);padding:calc(env(safe-area-inset-top) + 24px) 22px 28px;overflow:auto}
+#entrada h1{font-size:52px;line-height:1;margin:14px 0 6px;letter-spacing:.02em}
 #entrada h1 b{color:var(--acc)}
-#entrada p{margin:0 0 22px;opacity:.75;max-width:30em}
+#entrada p{margin:0 0 18px;opacity:.75;max-width:30em}
 .cx{background:#1b1c19;border:1px solid #2e302b;border-radius:16px;padding:16px;margin:0 0 14px;max-width:460px}
-.cx label{display:block;font-size:13px;opacity:.7;margin:0 0 6px}
-input{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:10px;border:1px solid #3a3c36;background:#0e0f0d;color:var(--ink);letter-spacing:.12em;text-transform:uppercase}
+.cx label,.rot{display:block;font-size:13px;opacity:.7;margin:0 0 6px}
+input{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:10px;border:1px solid #3a3c36;background:#0e0f0d;color:var(--ink);letter-spacing:.12em;text-transform:uppercase;user-select:text;-webkit-user-select:text}
 input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.cores{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cor{width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.cor[aria-pressed=true]{border-color:#fff;transform:scale(1.08)}
+.dica{font-size:13px;opacity:.6;margin:8px 0 0}
 .bt{display:block;width:100%;padding:14px;border-radius:12px;background:var(--acc);color:#111;font-weight:700;font-size:18px;margin-top:10px;min-height:52px}
 .bt.sec{background:#2a2c27;color:var(--ink)}
 .bt:disabled{opacity:.45}
 #estado{min-height:1.4em;font-size:15px;color:var(--acc);margin:6px 0 14px}
-.codigo{font-size:44px;font-weight:700;letter-spacing:.2em;color:var(--acc);text-align:center;margin:6px 0}
 
 /* Jogo */
 #jogo{background:#000}
@@ -42,33 +46,43 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #clarao{position:absolute;left:50%;bottom:calc(min(46vw,230px)*1.02);width:90px;height:90px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff6c9 0%,#ffb238 30%,rgba(255,90,31,0) 70%);opacity:0;pointer-events:none}
 #clarao.on{animation:clarao .09s linear}
 @keyframes clarao{0%{opacity:1}100%{opacity:0}}
-#topo{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}
-.vida .nome{font-size:13px;opacity:.85;display:flex;justify-content:space-between}
+#topo{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 14px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none}
+.vida .nome{font-size:13px;display:flex;justify-content:space-between}
 .barra{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}
 .barra i{display:block;height:100%;width:100%;background:#4cd964;transition:width .25s}
-.vida.ele .barra i{background:var(--acc)}
+#outros{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ch{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 10px 3px 4px;font-size:13px}
+.ch i{width:16px;height:16px;border-radius:50%;display:block}
+.ch.morto{opacity:.45;text-decoration:line-through}
 #baixo{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom) + 18px);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 #baixo>*{pointer-events:auto}
 #disparar{width:92px;height:92px;border-radius:50%;background:rgba(255,90,31,.85);border:3px solid rgba(255,255,255,.8);font-weight:700;font-size:15px;color:#111}
 #disparar:active{transform:scale(.94)}
+#disparar:disabled{opacity:.35}
 .lado{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 #recarregar{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.6);font-size:12px}
 #balas{font-size:30px;font-weight:700;text-shadow:0 2px 8px #000}
 #balas small{font-size:15px;opacity:.7}
-#sair{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 58px);background:rgba(0,0,0,.45);border-radius:10px;padding:8px 12px;font-size:13px}
+#sair{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 126px);background:rgba(0,0,0,.45);border-radius:10px;padding:8px 12px;font-size:13px}
 #dor{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(224,27,43,0) 35%,rgba(224,27,43,.85) 100%)}
 #dor.on{animation:dor .45s ease-out}
 @keyframes dor{0%{opacity:1}100%{opacity:0}}
-.dano{position:absolute;left:50%;top:44%;font-size:30px;font-weight:700;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;animation:sobe .8s ease-out forwards}
-.dano.cab{color:#ffd23f;font-size:38px}
-.dano.levei{color:var(--hit);top:54%}
+.dano{position:absolute;left:50%;top:42%;font-size:28px;font-weight:700;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;animation:sobe .9s ease-out forwards;white-space:nowrap;text-align:center}
+.dano.cab{color:#ffd23f;font-size:36px}
+.dano.levei{color:var(--hit);top:56%}
+.dano.falha{font-size:16px;opacity:.9}
 @keyframes sobe{0%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
 #aviso{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:84px;font-weight:700;color:#fff;text-shadow:0 4px 18px #000;pointer-events:none;text-align:center;white-space:nowrap}
-#aviso small{display:block;font-size:20px;font-weight:500}
-#fim{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,10,9,.82);text-align:center;padding:24px}
-#fim.on{display:flex}
-#fim h2{font-size:52px;margin:0 0 4px}
-#fim .bt{max-width:300px}
+#aviso small{display:block;font-size:20px;font-weight:500;white-space:normal;max-width:85vw}
+.painel{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,10,9,.85);text-align:center;padding:24px}
+.painel.on{display:flex}
+.painel h2{font-size:46px;margin:0 0 4px;line-height:1.05}
+.painel .bt{max-width:300px}
+.codigo{font-size:52px;font-weight:700;letter-spacing:.2em;color:var(--acc);margin:0 0 4px}
+#lista{list-style:none;padding:0;margin:14px 0 6px;min-width:240px;text-align:left}
+#lista li{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1b1c19;border-radius:10px;margin-bottom:6px;font-size:17px}
+#lista i{width:22px;height:22px;border-radius:50%;display:block}
+#esperaTxt{opacity:.75;font-size:15px;max-width:22em}
 #carrega{position:absolute;left:50%;top:62%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 14px;border-radius:10px;font-size:14px;pointer-events:none;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#arma.recuo,#dor.on,.dano{animation-duration:.01s}}
 </style>
@@ -76,26 +90,25 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 <body>
 
 <section id="entrada" class="ecra on">
-  <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#ff5a1f" stroke-width="4"/><circle cx="32" cy="32" r="4" fill="#ff5a1f"/><g stroke="#ff5a1f" stroke-width="4" stroke-linecap="round"><line x1="32" y1="2" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="62"/><line x1="2" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="62" y2="32"/></g></svg>
+  <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#ff5a1f" stroke-width="4"/><circle cx="32" cy="32" r="4" fill="#ff5a1f"/><g stroke="#ff5a1f" stroke-width="4" stroke-linecap="round"><line x1="32" y1="2" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="62"/><line x1="2" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="62" y2="32"/></g></svg>
   <h1>Mi<b>ra</b></h1>
-  <p>Tiros pela casa, com a câmara do telemóvel. Aponta a mira à outra pessoa e dispara. Ganha quem ficar com vida.</p>
+  <p>Tiros pela casa, com a câmara do telemóvel. Todos contra todos, até 6 pessoas. Ganha o último que ficar vivo.</p>
 
   <div class="cx">
     <label for="nome">O teu nome</label>
     <input id="nome" maxlength="12" autocomplete="off" placeholder="AFONSO">
+    <span class="rot" style="margin-top:14px">A tua cor</span>
+    <div class="cores" id="cores" role="group" aria-label="A tua cor"></div>
+    <p class="dica">Veste uma peça desta cor, bem visível no peito: é assim que os outros te acertam.</p>
   </div>
 
   <div class="cx">
     <button class="bt" id="criar">Criar sala</button>
-    <div id="salaCriada" hidden>
-      <label style="margin-top:12px">Diz este código à outra pessoa</label>
-      <div class="codigo" id="codigoVer">----</div>
-    </div>
   </div>
 
   <div class="cx">
     <label for="codigo">Ou entra na sala de outra pessoa</label>
-    <input id="codigo" maxlength="4" inputmode="text" autocomplete="off" placeholder="CÓDIGO">
+    <input id="codigo" maxlength="4" autocomplete="off" placeholder="CÓDIGO">
     <button class="bt sec" id="entrar">Entrar</button>
   </div>
 
@@ -129,8 +142,8 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     <g stroke="#1a1b1c" stroke-width="1.5" fill="none" opacity=".7"><path d="M46 200 C60 192 76 190 92 194"/><path d="M42 222 C58 214 76 212 94 216"/><path d="M154 200 C140 192 124 190 108 194"/><path d="M158 222 C142 214 124 212 106 216"/></g>
   </svg>
   <div id="topo">
-    <div class="vida eu"><div class="nome"><span id="euNome">Tu</span><span id="euHp">100</span></div><div class="barra"><i id="euBar"></i></div></div>
-    <div class="vida ele"><div class="nome"><span id="eleNome">Adversário</span><span id="eleHp">100</span></div><div class="barra"><i id="eleBar"></i></div></div>
+    <div class="vida"><div class="nome"><span id="euNome">Tu</span><span id="euHp">100</span></div><div class="barra"><i id="euBar"></i></div></div>
+    <div id="outros"></div>
   </div>
   <button id="sair">Sair</button>
   <div id="baixo">
@@ -139,7 +152,17 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   </div>
   <div id="aviso"></div>
   <div id="carrega" hidden>A preparar a deteção…</div>
-  <div id="fim"><h2 id="fimTit">Ganhaste</h2><p id="fimTxt"></p><button class="bt" id="denovo">Jogar outra vez</button><button class="bt sec" id="fimSair">Sair</button></div>
+
+  <div class="painel" id="espera">
+    <span class="rot">Código da sala</span>
+    <div class="codigo" id="codigoVer">----</div>
+    <ul id="lista"></ul>
+    <p id="esperaTxt"></p>
+    <button class="bt" id="comecarBt" hidden>Começar</button>
+    <button class="bt sec" id="esperaSair">Sair</button>
+  </div>
+
+  <div class="painel" id="fim"><h2 id="fimTit">Ganhaste</h2><p id="fimTxt"></p><button class="bt" id="denovo">Jogar outra vez</button><button class="bt sec" id="fimSair">Sair</button></div>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
@@ -149,23 +172,45 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 {
 const $ = id => document.getElementById(id);
 const PREFIXO = 'mira-jogo-ar-';
-const CARREGADOR = 12, VIDA = 100;
+const CARREGADOR = 12, VIDA = 100, MAX = 6;
+/* As cores das roupas: o tom (0 a 360) é o que se procura na imagem */
+const CORES = [
+  { id: 'vermelho', nome: 'Vermelho', css: '#e3262f', tom: 357 },
+  { id: 'amarelo', nome: 'Amarelo', css: '#f5d21f', tom: 52 },
+  { id: 'verde', nome: 'Verde', css: '#2fb34a', tom: 130 },
+  { id: 'azul', nome: 'Azul', css: '#2a6fe0', tom: 215 },
+  { id: 'roxo', nome: 'Roxo', css: '#8a3fd1', tom: 275 },
+  { id: 'rosa', nome: 'Rosa', css: '#f0479b', tom: 325 }
+];
+const corDe = id => CORES.find(c => c.id === id) || CORES[0];
 
-const S = { modo: null, eu: VIDA, ele: VIDA, balas: CARREGADOR, aRecarregar: false, ativo: false, pessoas: [], nome: '', nomeEle: 'Adversário' };
-let ultimoTiro = 0, modelo = null, peer = null, con = null, stream = null, aDetetar = false;
+/* Estado da partida, igual em todos os telemóveis; o anfitrião é quem manda nele */
+const S = { modo: null, eu: null, anfitriao: false, codigo: '', fase: 'espera', jogadores: [], balas: CARREGADOR, aRecarregar: false, pessoas: [] };
+let minhaCor = CORES[0].id, ultimoTiro = 0, modelo = null, peer = null, stream = null, aDetetar = false;
+const ligacoes = new Map();   /* no anfitrião: id do jogador -> ligação */
+let aoAnfitriao = null;       /* nos outros: a ligação ao anfitrião */
 
 const estado = t => { $('estado').textContent = t; };
 const nomeLimpo = () => ($('nome').value.trim() || 'Jogador').slice(0, 12).toUpperCase();
-try { $('nome').value = localStorage.getItem('mira-nome') || ''; } catch (e) {}
+try { $('nome').value = localStorage.getItem('mira-nome') || ''; minhaCor = localStorage.getItem('mira-cor') || minhaCor; } catch (e) {}
 
-/* Som, feito na hora com Web Audio */
+function desenharCores() {
+  $('cores').innerHTML = CORES.map(c => `<button class="cor" style="background:${c.css}" data-c="${c.id}" aria-label="${c.nome}" aria-pressed="${c.id === minhaCor}"></button>`).join('');
+}
+$('cores').addEventListener('click', e => {
+  const b = e.target.closest('.cor'); if (!b) return;
+  minhaCor = b.dataset.c; try { localStorage.setItem('mira-cor', minhaCor); } catch (er) {}
+  desenharCores();
+});
+desenharCores();
+
+/* Som, feito na hora */
 let ac = null;
 function som(tipo) {
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    const t = ac.currentTime;
-    const n = ac.createBufferSource(), len = ac.sampleRate * (tipo === 'tiro' ? .18 : .1);
-    const b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+    const t = ac.currentTime, len = ac.sampleRate * (tipo === 'tiro' ? .18 : .1);
+    const n = ac.createBufferSource(), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, tipo === 'tiro' ? 3 : 1.5);
     n.buffer = b;
     const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = tipo === 'tiro' ? 2200 : tipo === 'clique' ? 4000 : 700;
@@ -174,7 +219,7 @@ function som(tipo) {
   } catch (e) {}
 }
 
-/* Câmara e deteção */
+/* Câmara e deteção de pessoas */
 async function abrirCamara() {
   stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
   const v = $('video'); v.srcObject = stream; await v.play();
@@ -190,17 +235,13 @@ async function detetar() {
   const v = $('video');
   while (S.modo) {
     if (modelo && v.readyState >= 2) {
-      try {
-        const r = await modelo.detect(v, 6, .45);
-        S.pessoas = r.filter(o => o.class === 'person').map(o => o.bbox);
-      } catch (e) {}
-      marcarMira();
+      try { S.pessoas = (await modelo.detect(v, 6, .45)).filter(o => o.class === 'person').map(o => o.bbox); } catch (e) {}
+      $('mira').classList.toggle('alvo', !!alvoNaMira());
     }
     await new Promise(r => setTimeout(r, 60));
   }
   aDetetar = false;
 }
-/* Onde cai o centro do ecrã na imagem da câmara (o vídeo enche o ecrã e corta as sobras) */
 function centroNaImagem() {
   const v = $('video'), W = innerWidth, H = innerHeight, vw = v.videoWidth, vh = v.videoHeight;
   const s = Math.max(W / vw, H / vh);
@@ -209,63 +250,132 @@ function centroNaImagem() {
 function alvoNaMira() {
   if (!$('video').videoWidth) return null;
   const c = centroNaImagem();
-  for (const [x, y, w, h] of S.pessoas) {
-    const folga = w * .08;
-    if (c.x > x - folga && c.x < x + w + folga && c.y > y && c.y < y + h) return { cabeca: c.y < y + h * .12 };
+  for (const caixa of S.pessoas) {
+    const [x, y, w, h] = caixa, folga = w * .08;
+    if (c.x > x - folga && c.x < x + w + folga && c.y > y && c.y < y + h) return { caixa, cabeca: c.y < y + h * .12 };
   }
   return null;
 }
-function marcarMira() { $('mira').classList.toggle('alvo', !!alvoNaMira()); }
 
-/* Ligação entre os dois telemóveis */
-function enviar(m) { if (con && con.open) con.send(m); }
-function ligarEventos(c) {
-  con = c;
-  c.on('open', () => { enviar({ t: 'ola', nome: S.nome }); });
-  c.on('data', m => receber(m));
-  c.on('close', () => { if (S.modo === 'duelo') { S.ativo = false; aviso('Ligação perdida', 'A outra pessoa saiu'); } });
+/* Que cor veste a pessoa na mira: olha para o peito (a meio da caixa) e conta os tons */
+const tela = document.createElement('canvas'), ctx = tela.getContext('2d', { willReadFrequently: true });
+function tomDe(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (!mx) return null;
+  const s = d / mx, v = mx / 255;
+  if (s < .38 || v < .22) return null;
+  let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  if (h > 12 && h < 42 && s < .62) return null;   /* tons de pele */
+  return h;
 }
-function receber(m) {
+function corNaMira(caixa, candidatas) {
+  const v = $('video'), [x, y, w, h] = caixa;
+  const sx = Math.max(0, x + w * .28), sy = Math.max(0, y + h * .22), sw = Math.min(v.videoWidth - sx, w * .44), sh = Math.min(v.videoHeight - sy, h * .36);
+  if (sw < 4 || sh < 4) return null;
+  tela.width = 40; tela.height = 40;
+  ctx.drawImage(v, sx, sy, sw, sh, 0, 0, 40, 40);
+  const px = ctx.getImageData(0, 0, 40, 40).data, conta = {};
+  for (const c of candidatas) conta[c] = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    const t = tomDe(px[i], px[i + 1], px[i + 2]); if (t === null) continue;
+    for (const c of candidatas) { const dt = Math.abs(((t - corDe(c).tom + 540) % 360) - 180); if (dt < 24) conta[c]++; }
+  }
+  const ord = candidatas.slice().sort((p, q) => conta[q] - conta[p]);
+  const n = conta[ord[0]], seg = ord[1] ? conta[ord[1]] : 0;
+  return n >= 1600 * .04 && n >= seg * 1.5 ? ord[0] : null;
+}
+
+/* Rede: o anfitrião recebe todos e reenvia o estado */
+function paraTodos(m) { for (const c of ligacoes.values()) if (c.open) c.send(m); tratar(m, S.eu); }
+function paraAnfitriao(m) { if (S.anfitriao) tratarNoAnfitriao(m, S.eu); else if (aoAnfitriao && aoAnfitriao.open) aoAnfitriao.send(m); }
+function publicar() { paraTodos({ t: 'sala', fase: S.fase, jogadores: S.jogadores }); }
+
+function tratarNoAnfitriao(m, de) {
   if (!m || typeof m !== 'object') return;
+  const quem = S.jogadores.find(j => j.id === de);
   if (m.t === 'ola') {
-    S.nomeEle = String(m.nome || 'Adversário').slice(0, 12);
-    $('eleNome').textContent = S.nomeEle;
-    if (S.modo !== 'duelo') comecar('duelo');
+    if (quem) return;
+    if (S.jogadores.length >= MAX || S.fase !== 'espera') { const c = ligacoes.get(de); c && c.send({ t: 'cheia' }); return; }
+    const usadas = new Set(S.jogadores.map(j => j.cor));
+    let cor = CORES.some(c => c.id === m.cor) ? m.cor : CORES[0].id;
+    if (usadas.has(cor)) cor = (CORES.find(c => !usadas.has(c.id)) || CORES[0]).id;
+    S.jogadores.push({ id: de, nome: String(m.nome || 'Jogador').slice(0, 12), cor, vida: VIDA });
+    publicar();
   } else if (m.t === 'tiro') {
-    if (!S.ativo) return;
-    const d = Math.max(0, Math.min(60, m.d | 0));
-    S.eu = Math.max(0, S.eu - d);
-    levei(d);
-    enviar({ t: 'vida', v: S.eu });
-    if (S.eu <= 0) { S.ativo = false; enviar({ t: 'morri' }); fim(false); }
-  } else if (m.t === 'vida') {
-    S.ele = Math.max(0, Math.min(VIDA, m.v | 0)); desenhar();
-  } else if (m.t === 'morri') {
-    S.ativo = false; S.ele = 0; desenhar(); fim(true);
-  } else if (m.t === 'denovo') {
-    reiniciar(false);
+    if (S.fase !== 'jogo' || !quem || quem.vida <= 0) return;
+    const alvo = S.jogadores.find(j => j.id === m.alvo);
+    if (!alvo || alvo.vida <= 0 || alvo.id === de) return;
+    const d = Math.max(0, Math.min(20, m.d | 0));
+    alvo.vida = Math.max(0, alvo.vida - d);
+    paraTodos({ t: 'levou', id: alvo.id, d, de: quem.nome, morreu: alvo.vida <= 0 });
+    const vivos = S.jogadores.filter(j => j.vida > 0);
+    if (vivos.length <= 1) { S.fase = 'fim'; paraTodos({ t: 'fim', vencedor: vivos[0] ? vivos[0].id : null }); }
+    publicar();
+  }
+}
+function tratar(m, de) {
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'sala') {
+    const antes = S.vista;
+    S.vista = m.fase; S.fase = m.fase; S.jogadores = Array.isArray(m.jogadores) ? m.jogadores : [];
+    if (S.fase === 'espera') $('fim').classList.remove('on');
+    desenhar();
+    if (antes !== 'jogo' && S.fase === 'jogo') arrancar();
+  } else if (m.t === 'levou') {
+    if (m.id === S.eu) levei(m.d | 0, m.de, m.morreu);
+  } else if (m.t === 'fim') {
+    fim(m.vencedor);
+  } else if (m.t === 'cheia') {
+    estado('A sala está cheia ou a partida já começou.'); sair(true);
   }
 }
 function codigoNovo() {
   const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   return Array.from({ length: 4 }, () => L[Math.floor(Math.random() * L.length)]).join('');
 }
-async function prepararJogo() {
-  S.nome = nomeLimpo();
-  try { localStorage.setItem('mira-nome', S.nome); } catch (e) {}
-  $('euNome').textContent = S.nome;
+async function preparar() {
+  const nome = nomeLimpo();
+  try { localStorage.setItem('mira-nome', nome); } catch (e) {}
+  $('euNome').textContent = nome;
   estado('A abrir a câmara…');
   await abrirCamara();
+  return nome;
+}
+function erroCamara(e) {
+  if (e && e.name === 'NotAllowedError') return 'Sem acesso à câmara. Autoriza a câmara nas definições do browser.';
+  if (!window.isSecureContext) return 'A câmara só funciona num endereço https.';
+  return 'Não consegui abrir a câmara: ' + (e && e.message || e);
+}
+function entrarNoJogo(modo) {
+  S.modo = modo; S.fase = 'espera'; S.vista = 'espera';
+  $('entrada').classList.remove('on'); $('jogo').classList.add('on');
+  carregarModelo().then(detetar).catch(() => aviso('Erro', 'Não consegui carregar a deteção'));
 }
 
 $('criar').onclick = async () => {
   try {
-    await prepararJogo();
+    const nome = await preparar();
     const cod = codigoNovo();
     estado('A criar a sala…');
     peer = new Peer(PREFIXO + cod);
-    peer.on('open', () => { $('salaCriada').hidden = false; $('codigoVer').textContent = cod; estado('À espera da outra pessoa…'); carregarModelo().catch(() => {}); });
-    peer.on('connection', c => { if (con) { c.close(); return; } ligarEventos(c); });
+    peer.on('open', id => {
+      S.eu = id; S.anfitriao = true; S.codigo = cod;
+      S.jogadores = [{ id, nome, cor: minhaCor, vida: VIDA }];
+      entrarNoJogo('sala'); publicar();
+    });
+    peer.on('connection', c => {
+      c.on('open', () => ligacoes.set(c.peer, c));
+      c.on('data', m => tratarNoAnfitriao(m, c.peer));
+      c.on('close', () => {
+        ligacoes.delete(c.peer);
+        const j = S.jogadores.find(x => x.id === c.peer); if (!j) return;
+        if (S.fase === 'espera') S.jogadores = S.jogadores.filter(x => x !== j); else j.vida = 0;
+        const vivos = S.jogadores.filter(x => x.vida > 0);
+        if (S.fase === 'jogo' && vivos.length <= 1) { S.fase = 'fim'; paraTodos({ t: 'fim', vencedor: vivos[0] ? vivos[0].id : null }); }
+        publicar();
+      });
+    });
     peer.on('error', e => estado('Erro na ligação: ' + (e.type || e.message)));
   } catch (e) { estado(erroCamara(e)); }
 };
@@ -273,102 +383,139 @@ $('entrar').onclick = async () => {
   const cod = $('codigo').value.trim().toUpperCase();
   if (cod.length !== 4) { estado('O código tem 4 letras.'); return; }
   try {
-    await prepararJogo();
+    const nome = await preparar();
     estado('A ligar à sala ' + cod + '…');
     peer = new Peer();
-    peer.on('open', () => { ligarEventos(peer.connect(PREFIXO + cod, { reliable: true })); });
+    peer.on('open', id => {
+      S.eu = id; S.anfitriao = false; S.codigo = cod;
+      aoAnfitriao = peer.connect(PREFIXO + cod, { reliable: true });
+      aoAnfitriao.on('open', () => { entrarNoJogo('sala'); aoAnfitriao.send({ t: 'ola', nome, cor: minhaCor }); });
+      aoAnfitriao.on('data', m => tratar(m, 'anfitriao'));
+      aoAnfitriao.on('close', () => { if (S.modo) { aviso('', 'O anfitrião saiu da sala'); S.fase = 'fim'; desenhar(); } });
+    });
     peer.on('error', e => estado(e.type === 'peer-unavailable' ? 'Não há nenhuma sala com esse código.' : 'Erro na ligação: ' + (e.type || e.message)));
   } catch (e) { estado(erroCamara(e)); }
 };
 $('treino').onclick = async () => {
-  try { await prepararJogo(); S.nomeEle = 'Treino'; $('eleNome').textContent = 'Alvo de treino'; comecar('treino'); }
-  catch (e) { estado(erroCamara(e)); }
+  try {
+    const nome = await preparar();
+    S.eu = 'eu'; S.anfitriao = true; S.codigo = '';
+    S.jogadores = [{ id: 'eu', nome, cor: minhaCor, vida: VIDA }, { id: 'alvo', nome: 'ALVO', cor: minhaCor === 'azul' ? 'vermelho' : 'azul', vida: VIDA }];
+    entrarNoJogo('treino');
+    S.fase = 'jogo'; desenhar(); arrancar();
+  } catch (e) { estado(erroCamara(e)); }
 };
-function erroCamara(e) {
-  if (e && e.name === 'NotAllowedError') return 'Sem acesso à câmara. Autoriza a câmara nas definições do browser.';
-  if (!window.isSecureContext) return 'A câmara só funciona num endereço https.';
-  return 'Não consegui abrir a câmara: ' + (e && e.message || e);
-}
+$('comecarBt').onclick = () => {
+  if (!S.anfitriao || S.jogadores.length < 2) return;
+  for (const j of S.jogadores) j.vida = VIDA;
+  S.fase = 'jogo'; publicar();
+};
 
 /* Jogo */
-async function comecar(modo) {
-  S.modo = modo;
-  $('entrada').classList.remove('on'); $('jogo').classList.add('on');
-  reiniciarValores(); desenhar();
-  try { await carregarModelo(); } catch (e) { aviso('Erro', 'Não consegui carregar a deteção'); return; }
-  detetar();
+async function arrancar() {
+  S.balas = CARREGADOR; S.aRecarregar = false; S.ativo = false;
+  $('fim').classList.remove('on'); desenhar();
   await contagem();
-  S.ativo = true;
-}
-function reiniciarValores() {
-  S.eu = VIDA; S.ele = VIDA; S.balas = CARREGADOR; S.aRecarregar = false;
-  $('fim').classList.remove('on');
-}
-async function reiniciar(avisarOutro) {
-  if (avisarOutro) enviar({ t: 'denovo' });
-  reiniciarValores(); desenhar(); await contagem(); S.ativo = true;
+  S.ativo = S.fase === 'jogo';
 }
 async function contagem() {
   for (const n of ['3', '2', '1']) { aviso(n); som('clique'); await new Promise(r => setTimeout(r, 800)); }
   aviso('Já!'); setTimeout(() => aviso(''), 600);
 }
-function aviso(t, sub) { $('aviso').innerHTML = ''; $('aviso').append(t); if (sub) { const s = document.createElement('small'); s.textContent = sub; $('aviso').append(s); } }
+function aviso(t, sub) { const a = $('aviso'); a.textContent = t; if (sub) { const s = document.createElement('small'); s.textContent = sub; a.append(s); } }
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function desenhar() {
-  $('euHp').textContent = S.eu; $('euBar').style.width = S.eu + '%';
-  $('eleHp').textContent = S.ele; $('eleBar').style.width = S.ele + '%';
-  $('balas').innerHTML = ''; $('balas').append(String(S.balas)); const sm = document.createElement('small'); sm.textContent = ' / ' + CARREGADOR; $('balas').append(sm);
+  const eu = S.jogadores.find(j => j.id === S.eu);
+  const vida = eu ? eu.vida : VIDA;
+  $('euHp').textContent = vida; $('euBar').style.width = vida + '%';
+  if (eu) $('euBar').style.background = corDe(eu.cor).css;
+  $('outros').innerHTML = S.jogadores.filter(j => j.id !== S.eu).map(j => `<span class="ch${j.vida <= 0 ? ' morto' : ''}"><i style="background:${corDe(j.cor).css}"></i>${esc(j.nome)} ${j.vida}</span>`).join('');
+  $('balas').textContent = S.aRecarregar ? '…' : String(S.balas);
+  if (!S.aRecarregar) { const sm = document.createElement('small'); sm.textContent = ' / ' + CARREGADOR; $('balas').append(sm); }
+  $('disparar').disabled = !(eu && eu.vida > 0) || S.fase !== 'jogo';
+  /* Sala de espera */
+  const espera = S.modo === 'sala' && S.fase === 'espera';
+  $('espera').classList.toggle('on', espera);
+  if (espera) {
+    $('codigoVer').textContent = S.codigo;
+    $('lista').innerHTML = S.jogadores.map(j => `<li><i style="background:${corDe(j.cor).css}"></i>${esc(j.nome)}${j.id === S.eu ? ' (tu)' : ''}</li>`).join('');
+    $('comecarBt').hidden = !S.anfitriao;
+    $('comecarBt').disabled = S.jogadores.length < 2;
+    $('esperaTxt').textContent = S.anfitriao
+      ? (S.jogadores.length < 2 ? 'Diz o código aos outros. Precisas de pelo menos mais uma pessoa.' : 'Quando estiverem todos, carrega em Começar.')
+      : 'À espera que quem criou a sala carregue em Começar.';
+    if (eu && eu.cor !== minhaCor) $('esperaTxt').textContent += ' A tua cor já estava escolhida: ficaste com ' + corDe(eu.cor).nome.toLowerCase() + '.';
+  }
 }
 function numero(txt, cls) {
   const d = document.createElement('div'); d.className = 'dano ' + (cls || ''); d.textContent = txt;
-  $('jogo').append(d); setTimeout(() => d.remove(), 850);
+  $('jogo').append(d); setTimeout(() => d.remove(), 950);
 }
 function anima(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-function levei(d) {
+function levei(d, de, morri) {
   anima($('dor'), 'on'); numero('-' + d, 'levei'); som('dor');
   if (navigator.vibrate) navigator.vibrate(120);
-  desenhar();
+  if (morri) { S.ativo = false; aviso('', 'Foste eliminado por ' + de); }
 }
 function disparar() {
-  if (!S.ativo || S.aRecarregar) return;
-  const agora = performance.now();
-  if (agora - ultimoTiro < 280) return;
-  ultimoTiro = agora;
-  if (S.balas <= 0) { som('clique'); aviso('', 'Sem balas: recarrega'); setTimeout(() => aviso(''), 700); return; }
+  const eu = S.jogadores.find(j => j.id === S.eu);
+  if (!S.ativo || S.aRecarregar || S.fase !== 'jogo' || !eu || eu.vida <= 0) return;
+  const agora = performance.now(); if (agora - ultimoTiro < 280) return; ultimoTiro = agora;
+  if (S.balas <= 0) { som('clique'); numero('Sem balas', 'falha'); return; }
   S.balas--; desenhar();
   anima($('arma'), 'recuo'); anima($('clarao'), 'on'); som('tiro');
   const a = alvoNaMira();
   if (a) {
-    const d = a.cabeca ? 14 + Math.floor(Math.random() * 5) : 5 + Math.floor(Math.random() * 4);
-    numero(String(d), a.cabeca ? 'cab' : '');
-    if (S.modo === 'duelo') enviar({ t: 'tiro', d });
-    else { S.ele = Math.max(0, S.ele - d); desenhar(); if (S.ele <= 0) { S.ativo = false; fim(true); } }
+    const rivais = S.jogadores.filter(j => j.id !== S.eu && j.vida > 0);
+    let alvo = null;
+    if (rivais.length === 1) alvo = rivais[0];
+    else { const c = corNaMira(a.caixa, rivais.map(j => j.cor)); alvo = rivais.find(j => j.cor === c) || null; }
+    if (!alvo) numero('Não reconheci a cor', 'falha');
+    else {
+      const d = a.cabeca ? 14 + Math.floor(Math.random() * 5) : 5 + Math.floor(Math.random() * 4);
+      numero(d + ' · ' + alvo.nome, a.cabeca ? 'cab' : '');
+      if (S.modo === 'treino') {
+        alvo.vida = Math.max(0, alvo.vida - d); desenhar();
+        if (alvo.vida <= 0) { S.fase = 'fim'; fim(S.eu); }
+      } else paraAnfitriao({ t: 'tiro', alvo: alvo.id, d });
+    }
   }
   if (S.balas === 0) setTimeout(recarregar, 250);
 }
 function recarregar() {
   if (S.aRecarregar || S.balas === CARREGADOR || !S.modo) return;
-  S.aRecarregar = true; som('clique');
-  $('balas').textContent = '…';
+  S.aRecarregar = true; som('clique'); desenhar();
   setTimeout(() => { S.balas = CARREGADOR; S.aRecarregar = false; som('clique'); desenhar(); }, 1600);
 }
-function fim(ganhei) {
-  $('fimTit').textContent = ganhei ? 'Ganhaste!' : 'Perdeste';
-  $('fimTxt').textContent = ganhei ? 'Acabaste com ' + S.nomeEle + '.' : S.nomeEle + ' acertou-te primeiro.';
+function fim(vencedor) {
+  S.ativo = false;
+  const v = S.jogadores.find(j => j.id === vencedor);
+  $('fimTit').textContent = vencedor === S.eu ? 'Ganhaste!' : v ? 'Ganhou ' + v.nome : 'Fim da partida';
+  $('fimTxt').textContent = vencedor === S.eu ? 'Foste o último a ficar vivo.' : 'Para a próxima é que é.';
+  $('denovo').hidden = !S.anfitriao;
+  if (!S.anfitriao) $('fimTxt').textContent += ' Quem criou a sala pode começar outra.';
   $('fim').classList.add('on');
 }
-function sair() {
-  S.modo = null; S.ativo = false;
-  try { con && con.close(); } catch (e) {} con = null;
+$('denovo').onclick = () => {
+  $('fim').classList.remove('on');
+  for (const j of S.jogadores) j.vida = VIDA;
+  if (S.modo === 'treino') { S.fase = 'jogo'; desenhar(); arrancar(); return; }
+  S.fase = 'espera'; publicar();
+};
+function sair(manterEstado) {
+  S.modo = null; S.ativo = false; S.jogadores = []; S.anfitriao = false;
+  for (const c of ligacoes.values()) { try { c.close(); } catch (e) {} } ligacoes.clear();
+  try { aoAnfitriao && aoAnfitriao.close(); } catch (e) {} aoAnfitriao = null;
   try { peer && peer.destroy(); } catch (e) {} peer = null;
   if (stream) stream.getTracks().forEach(t => t.stop());
+  $('fim').classList.remove('on'); $('espera').classList.remove('on');
   $('jogo').classList.remove('on'); $('entrada').classList.add('on');
-  $('salaCriada').hidden = true; estado(''); aviso('');
+  if (manterEstado !== true) estado('');
+  aviso('');
 }
-
 $('disparar').addEventListener('pointerdown', e => { e.preventDefault(); disparar(); });
 $('recarregar').onclick = recarregar;
-$('denovo').onclick = () => { if (S.modo === 'treino') reiniciar(false); else reiniciar(true); };
-$('sair').onclick = sair; $('fimSair').onclick = sair;
+$('sair').onclick = sair; $('fimSair').onclick = sair; $('esperaSair').onclick = sair;
 document.addEventListener('gesturestart', e => e.preventDefault());
 }
 </script>
